@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MVRS Admin - Motor Vehicle Rental Management System</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">🚗 MVRS</div>
+                <p class="logo-text">ADMIN</p>
+            </div>
+
+            <nav class="menu">
+                <a href="index.html" class="menu-item active">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="pages/manage-vehicles.html" class="menu-item">
+                    <span class="icon">🚙</span>
+                    <span>Manage Vehicles</span>
+                </a>
+                <a href="pages/manage-users.html" class="menu-item">
+                    <span class="icon">👥</span>
+                    <span>Manage Users</span>
+                </a>
+                <a href="pages/pricing-billing.html" class="menu-item">
+                    <span class="icon">💰</span>
+                    <span>Pricing & Billing</span>
+                </a>
+                <a href="pages/oversee-reservations.html" class="menu-item">
+                    <span class="icon">📅</span>
+                    <span>Oversee Reservations</span>
+                </a>
+                <a href="pages/vehicle-histories.html" class="menu-item">
+                    <span class="icon">📄</span>
+                    <span>Vehicle Histories</span>
+                </a>
+                <div style="border-top: 1px solid #ddd; margin: 20px 0; padding-top: 20px;">
+                    <p style="font-size: 12px; color: #888; padding: 0 15px; margin-bottom: 10px;">REPORTS</p>
+                    <a href="pages/generate-reports.html" class="menu-item">
+                        <span class="icon">📈</span>
+                        <span>Generate Reports</span>
+                    </a>
+                    <a href="pages/vehicle-report.html" class="menu-item">
+                        <span class="icon">🚗</span>
+                        <span>Vehicle Report</span>
+                    </a>
+                    <a href="pages/revenue-report.html" class="menu-item">
+                        <span class="icon">💵</span>
+                        <span>Revenue Report</span>
+                    </a>
+                    <a href="pages/booking-report.html" class="menu-item">
+                        <span class="icon">📋</span>
+                        <span>Booking Report</span>
+                    </a>
+                </div>
+            </nav>
+
+            <button class="logout-btn">Logout</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Dashboard</h1>
+                <div class="user-info">
+                    <span class="username">uep-mainadmin</span>
+                    <div class="avatar">👤</div>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>Total Vehicles</h3>
+                            <span class="trend positive">↑ 5%</span>
+                        </div>
+                        <div class="kpi-value" id="totalVehicles">0</div>
+                        <p class="kpi-label">Fleet Size</p>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>Active Bookings</h3>
+                            <span class="trend positive">↑ 12%</span>
+                        </div>
+                        <div class="kpi-value" id="activeBookings">0</div>
+                        <p class="kpi-label">Current Reservations</p>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>Total Revenue</h3>
+                            <span class="trend positive">↑ 8%</span>
+                        </div>
+                        <div class="kpi-value" id="totalRevenue">$0</div>
+                        <p class="kpi-label">This Month</p>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>Registered Users</h3>
+                            <span class="trend positive">↑ 3%</span>
+                        </div>
+                        <div class="kpi-value" id="totalUsers">0</div>
+                        <p class="kpi-label">Total Customers</p>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h2>Revenue Trend (Last 30 Days)</h2>
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h2>Booking Status Distribution</h2>
+                        <canvas id="bookingChart" style="max-width: 300px; margin: 0 auto;"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-section">
+                    <h2>Recent Bookings</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Customer</th>
+                                <th>Vehicle</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentBookingsTable">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 20px;">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Fleet Status -->
+                <div class="status-section">
+                    <h2>Fleet Status Overview</h2>
+                    <div class="status-grid">
+                        <div class="status-card">
+                            <h3>Available</h3>
+                            <p class="status-number" id="statusAvailable">0</p>
+                            <div class="status-bar available"></div>
+                        </div>
+                        <div class="status-card">
+                            <h3>Rented</h3>
+                            <p class="status-number" id="statusRented">0</p>
+                            <div class="status-bar rented"></div>
+                        </div>
+                        <div class="status-card">
+                            <h3>Maintenance</h3>
+                            <p class="status-number" id="statusMaintenance">0</p>
+                            <div class="status-bar maintenance"></div>
+                        </div>
+                        <div class="status-card">
+                            <h3>Damaged</h3>
+                            <p class="status-number" id="statusDamaged">0</p>
+                            <div class="status-bar damaged"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Motor Vehicle Rental Management System. All rights reserved.</p>
+    </footer>
+
+    <script src="js/backend.js"></script>
+    <script src="js/shared-script.js"></script>
+    <script src="js/dashboard-script.js"></script>
+</body>
+</html>

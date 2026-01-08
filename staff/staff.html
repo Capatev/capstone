@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MVRS Staff - Motor Vehicle Rental Management System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">🚗 MVRS</div>
+                <p class="logo-text">STAFF</p>
+            </div>
+
+            <nav class="menu">
+                <a href="index.html" class="menu-item active">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="pages/process-booking.html" class="menu-item">
+                    <span class="icon">📝</span>
+                    <span>Process Booking</span>
+                </a>
+                <a href="pages/vehicle-availability.html" class="menu-item">
+                    <span class="icon">🚙</span>
+                    <span>Vehicle Availability</span>
+                </a>
+                <a href="pages/verify-clients.html" class="menu-item">
+                    <span class="icon">✓</span>
+                    <span>Verify Clients</span>
+                </a>
+                <a href="pages/asset-management.html" class="menu-item">
+                    <span class="icon">📦</span>
+                    <span>Asset Management</span>
+                </a>
+                <div style="border-top: 1px solid #ddd; margin: 20px 0; padding-top: 20px;">
+                    <p style="font-size: 12px; color: #888; padding: 0 15px; margin-bottom: 10px;">BILLING</p>
+                    <a href="pages/handle-billing.html" class="menu-item">
+                        <span class="icon">💰</span>
+                        <span>Handle Billing</span>
+                    </a>
+                    <a href="pages/payment-methods.html" class="menu-item">
+                        <span class="icon">💳</span>
+                        <span>Payment Methods</span>
+                    </a>
+                </div>
+            </nav>
+
+            <button class="logout-btn">Logout</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Staff Dashboard</h1>
+                <div class="user-info">
+                    <span class="username">staff-user</span>
+                    <div class="avatar">👤</div>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>Today's Bookings</h3>
+                            <span class="trend positive">↑ 8%</span>
+                        </div>
+                        <div class="kpi-value" id="todayBookings">0</div>
+                        <p class="kpi-label">Pending Processing</p>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>Vehicles Available</h3>
+                            <span class="trend positive">↑ 3%</span>
+                        </div>
+                        <div class="kpi-value" id="availableVehicles">0</div>
+                        <p class="kpi-label">Ready for Rent</p>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>Pending Verification</h3>
+                            <span class="trend negative">↓ 2%</span>
+                        </div>
+                        <div class="kpi-value" id="pendingVerification">0</div>
+                        <p class="kpi-label">Client IDs</p>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>Pending Payments</h3>
+                            <span class="trend negative">↓ 5%</span>
+                        </div>
+                        <div class="kpi-value" id="pendingPayments">₱0</div>
+                        <p class="kpi-label">To Collect</p>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h2>Quick Actions</h2>
+                    <div class="actions-grid">
+                        <a href="pages/process-booking.html" class="action-card">
+                            <div class="action-icon">📝</div>
+                            <h3>New Booking</h3>
+                            <p>Process client booking</p>
+                        </a>
+                        <a href="pages/verify-clients.html" class="action-card">
+                            <div class="action-icon">✓</div>
+                            <h3>Verify ID</h3>
+                            <p>Verify client information</p>
+                        </a>
+                        <a href="pages/vehicle-availability.html" class="action-card">
+                            <div class="action-icon">🚙</div>
+                            <h3>Update Fleet</h3>
+                            <p>Manage vehicle status</p>
+                        </a>
+                        <a href="pages/handle-billing.html" class="action-card">
+                            <div class="action-icon">💰</div>
+                            <h3>Process Payment</h3>
+                            <p>Handle billing & payment</p>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Today's Activities -->
+                <div class="recent-section">
+                    <h2>Today's Activities</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Details</th>
+                                <th>Status</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activitiesTable">
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 20px;">Loading activities...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Fleet Overview -->
+                <div class="status-section">
+                    <h2>Fleet Status</h2>
+                    <div class="status-grid">
+                        <div class="status-card">
+                            <h3>Available</h3>
+                            <p class="status-number" id="fleetAvailable">0</p>
+                            <div class="status-bar available"></div>
+                        </div>
+                        <div class="status-card">
+                            <h3>Rented</h3>
+                            <p class="status-number" id="fleetRented">0</p>
+                            <div class="status-bar rented"></div>
+                        </div>
+                        <div class="status-card">
+                            <h3>Maintenance</h3>
+                            <p class="status-number" id="fleetMaintenance">0</p>
+                            <div class="status-bar maintenance"></div>
+                        </div>
+                        <div class="status-card">
+                            <h3>Damaged</h3>
+                            <p class="status-number" id="fleetDamaged">0</p>
+                            <div class="status-bar damaged"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Motor Vehicle Rental Management System - Staff Interface. All rights reserved.</p>
+    </footer>
+
+    <script src="js/backend.js"></script>
+    <script src="js/shared-script.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
